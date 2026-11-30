@@ -1,13 +1,15 @@
 {
-  "engines":{
-    "node":"26.2.0"
+  "engines": {
+    "node": "24.x"
   },
   "name": "minor-project",
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node app.js",
+    "dev": "nodemon app.js"
   },
   "keywords": [],
   "author": "",

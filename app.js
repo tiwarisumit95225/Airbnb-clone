@@ -5,9 +5,7 @@ if (process.env.NODE_ENV != "production") {
 const express = require("express");
 const app = express();
 const mongoose = require("mongoose");
-const dns = require("dns");
 
-dns.setServers(["8.8.8.8", "1.1.1.1"]);
 const dbUrl = process.env.ATLASDB_URL;
 const path = require("path");
 const methodOverride = require("method-override");
@@ -59,25 +57,31 @@ const sessionOptions = {
     }
 };
 
-async function main() {
-    console.log("Connecting to MongoDB...");
+const PORT = process.env.PORT || 8080;
 
-    await mongoose.connect(dbUrl, {
-        serverSelectionTimeoutMS: 10000
-    });
+async function startServer() {
+    try {
+        console.log("Connecting to MongoDB...");
 
-    console.log("Connected to DB");
+        await mongoose.connect(dbUrl);
+
+        console.log("Connected to MongoDB!");
+
+        app.listen(PORT, () => {
+            console.log(`Server running on port ${PORT}`);
+        });
+
+    } catch (err) {
+        console.error("Startup failed:", err);
+        process.exit(1);
+    }
 }
 
-main()
-    .then(() => {
-        app.listen(8080, () => {
-            console.log("Server running!!");
-        });
-    })
-    .catch((err) => {
-        console.error("Database connection error:", err.message);
-    });
+startServer();
+
+app.get("/", (req, res) => {
+    res.redirect("/listings");
+});
 
 app.use(session(sessionOptions));
 app.use(flash());
